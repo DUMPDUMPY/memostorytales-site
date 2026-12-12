@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Authorization — Memo Story Tales Publisher</title>
+  <style>
+    body { margin: 0; padding: 24px 16px 48px; background: #faf7f2; color: #2f2a26; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 12px; }
+    section { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    textarea { width: 100%; box-sizing: border-box; font: 14px/1.4 ui-monospace, Consolas, monospace; padding: 8px; border: 1px solid #ddd5cc; border-radius: 8px; }
+    button { font: inherit; padding: 6px 16px; border: 0; border-radius: 8px; background: #2f2a26; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Authorization result</h1>
+  <section>
+    <p id="msg">Waiting…</p>
+    <textarea id="out" rows="4" readonly hidden></textarea>
+    <p><button id="copy" hidden>Copy</button></p>
+    <p>This page only shows the value returned by the sign-in. Nothing is sent or stored by this website. You can close this page after copying.</p>
+  </section>
+  <section lang="th">
+    <p>หน้านี้แสดงค่าที่ได้จากการล็อกอินเท่านั้น เว็บไซต์นี้ไม่ส่งหรือเก็บข้อมูลใด ๆ คัดลอกแล้วปิดหน้านี้ได้</p>
+  </section>
+</main>
+<script>
+  var p = new URLSearchParams(location.search);
+  var msg = document.getElementById("msg");
+  var out = document.getElementById("out");
+  var copy = document.getElementById("copy");
+  if (p.get("code")) {
+    msg.textContent = "Copy the whole line below and paste it into the mst command.";
+    out.value = location.href;
+    out.hidden = false;
+    copy.hidden = false;
+    copy.onclick = function () { out.select(); document.execCommand("copy"); copy.textContent = "Copied"; };
+  } else if (p.get("error")) {
+    msg.textContent = "Authorization failed: " + p.get("error") + (p.get("error_description") ? " — " + p.get("error_description") : "");
+  } else {
+    msg.textContent = "No authorization result in this address.";
+  }
+</script>
+</body>
+</html>
